@@ -1,4 +1,4 @@
-// BEGINNER NOTE: Temporary test display and reset logic for the original combat sandbox.
+//  NOTE: Temporary test display and reset logic for the original combat sandbox.
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +10,7 @@ namespace FallenKingdom
         public Health player;
         public Health[] enemies;
         public float lethalFallY = -10f;
-        // BEGINNER NOTE: Check whether the player has fallen below the level, and handle the test reset key.
+        //  NOTE: Check whether the player has fallen below the level, and handle the test reset key.
         private void Update()
         {
             if (player != null && !player.IsDead && player.transform.position.y < lethalFallY)
@@ -25,7 +25,7 @@ namespace FallenKingdom
 #endif
             }
         }
-        // BEGINNER NOTE: Draw temporary health, enemy state, instructions and defeat or completion messages on screen.
+        //  NOTE: Draw temporary health, enemy state, instructions and defeat or completion messages on screen.
         private void OnGUI()
         {
             GUILayout.BeginArea(new Rect(12, 12, 330, 250), GUI.skin.box);

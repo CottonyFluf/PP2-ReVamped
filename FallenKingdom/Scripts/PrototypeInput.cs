@@ -1,4 +1,4 @@
-// BEGINNER NOTE: Input adapter for the test controls, including conditional support for different Unity input settings.
+//  NOTE: Input adapter for the test controls, including conditional support for different Unity input settings.
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -43,7 +43,7 @@ namespace FallenKingdom
         public static bool DodgeDown => KeyDown(1);
         public static bool EscapeDown => KeyDown(2);
         public static bool RetryDown => KeyDown(3);
-        // BEGINNER NOTE: A helper that translates action identifiers into input checks.
+        //  NOTE: A helper that translates action identifiers into input checks.
         private static bool KeyDown(int action)
         {
 #if ENABLE_INPUT_SYSTEM

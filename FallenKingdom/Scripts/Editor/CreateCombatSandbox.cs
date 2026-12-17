@@ -1,4 +1,4 @@
-// BEGINNER NOTE: Editor-only generator for the original movement and combat test scene.
+//  NOTE: Editor-only generator for the original movement and combat test scene.
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -13,9 +13,9 @@ namespace FallenKingdom.Editor
         private const int WorldMask = 1 << 0;
         private const int ActorMask = 1 << ActorLayer;
 
-        // BEGINNER NOTE: Expose the scene creation tool as a Unity Editor menu command.
+        //  NOTE: Expose the scene creation tool as a Unity Editor menu command.
         [MenuItem("Fallen Kingdom/Create Combat Sandbox")]
-        // BEGINNER NOTE: Generate a basic level containing a player, two enemies, obstacles, camera, lighting and HUD.
+        //  NOTE: Generate a basic level containing a player, two enemies, obstacles, camera, lighting and HUD.
         public static void Create()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -26,7 +26,7 @@ namespace FallenKingdom.Editor
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             if (!AssetDatabase.IsValidFolder("Assets/FallenKingdom/Scenes"))
                 AssetDatabase.CreateFolder("Assets/FallenKingdom", "Scenes");
-            // BEGINNER NOTE: Create an empty scene and add solid practice platforms using cube primitives.
+            //  NOTE: Create an empty scene and add solid practice platforms using cube primitives.
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Box("Arena floor", new Vector3(0, -0.5f, 4), new Vector3(20, 1, 24));
             Box("Jump practice 1", new Vector3(-5, 0.35f, 1), new Vector3(2, 0.7f, 2));
@@ -34,7 +34,7 @@ namespace FallenKingdom.Editor
             Box("Jump practice 3", new Vector3(-5, 0.95f, 6.2f), new Vector3(2, 1.9f, 2));
             Box("Camera and combat obstruction", new Vector3(5, 1.25f, 1), new Vector3(1, 2.5f, 4));
 
-            // BEGINNER NOTE: Use the shared Actor helper to create the player, then attach movement and camera controls.
+            //  NOTE: Use the shared Actor helper to create the player, then attach movement and camera controls.
             GameObject player = Actor("Player", new Vector3(0, 0.05f, -5), Faction.Player, 100,
                 new Color(0.15f, 0.65f, 0.95f));
             PlayerController movement = player.AddComponent<PlayerController>();
@@ -48,7 +48,7 @@ namespace FallenKingdom.Editor
             movement.orbitCamera = orbit;
 
             Health playerHealth = player.GetComponent<Health>();
-            // BEGINNER NOTE: Create two enemies using different combat and movement statistics.
+            //  NOTE: Create two enemies using different combat and movement statistics.
             Health husk = Enemy("Fae Husk", new Vector3(-1.5f, 0.05f, 3), playerHealth,
                 50, 10, 2.6f, 0.4f, 1.1f, 100f, new Color(0.5f, 0.8f, 0.3f));
             Health sentinel = Enemy("Ruin Sentinel", new Vector3(2.5f, 0.05f, 10), playerHealth,
@@ -62,7 +62,7 @@ namespace FallenKingdom.Editor
             var hud = new GameObject("Prototype HUD").AddComponent<PrototypeHUD>();
             hud.player = playerHealth;
             hud.enemies = new[] { husk, sentinel };
-            // BEGINNER NOTE: Choose a unique scene file path to avoid overwriting an earlier test scene.
+            //  NOTE: Choose a unique scene file path to avoid overwriting an earlier test scene.
             string path = AssetDatabase.GenerateUniqueAssetPath("Assets/FallenKingdom/Scenes/CombatSandbox.unity");
             if (!EditorSceneManager.SaveScene(scene, path))
             {
@@ -73,7 +73,7 @@ namespace FallenKingdom.Editor
             Debug.Log("Fallen Kingdom sandbox saved at " + path + ". Press Play to test.");
         }
 
-        // BEGINNER NOTE: Create a solid cube on the default world layer.
+        //  NOTE: Create a solid cube on the default world layer.
         private static void Box(string name, Vector3 position, Vector3 scale)
         {
             var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -82,7 +82,7 @@ namespace FallenKingdom.Editor
             box.transform.position = position;
             box.transform.localScale = scale;
         }
-        // BEGINNER NOTE: Build a reusable actor with collision, health, melee and placeholder visual components.
+        //  NOTE: Build a reusable actor with collision, health, melee and placeholder visual components.
         private static GameObject Actor(string name, Vector3 position, Faction faction, int hp, Color color)
         {
             var root = new GameObject(name);
@@ -118,7 +118,7 @@ namespace FallenKingdom.Editor
             marker.transform.localScale = new Vector3(0.18f, 0.18f, 0.25f);
             return root;
         }
-        // BEGINNER NOTE: Build an actor, customize its combat settings and add the enemy AI.
+        //  NOTE: Build an actor, customize its combat settings and add the enemy AI.
         private static Health Enemy(string name, Vector3 position, Health target, int hp, int damage,
             float speed, float windup, float cooldown, float arc, Color color)
         {

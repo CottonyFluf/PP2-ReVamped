@@ -1,4 +1,4 @@
-// BEGINNER NOTE: Basic state-based AI used by ordinary enemies and summoned sprouts.
+//  NOTE: Basic state-based AI used by ordinary enemies and summoned sprouts.
 using UnityEngine;
 
 namespace FallenKingdom
@@ -6,9 +6,9 @@ namespace FallenKingdom
     [RequireComponent(typeof(CharacterController), typeof(Health), typeof(MeleeAttack))]
     public sealed class EnemyController : MonoBehaviour
     {
-        // BEGINNER NOTE: These names describe the basic enemy behavior states.
+        //  NOTE: These names describe the basic enemy behavior states.
         public enum State { Idle, Chase, Windup, Recovery, Return, Dead }
-        // BEGINNER NOTE: Assign the player Health component as the target. Detection and leash distances control pursuit.
+        //  NOTE: Assign the player Health component as the target. Detection and leash distances control pursuit.
         public Health target;
         [Min(0)] public float speed = 2.6f;
         [Min(0)] public float detectionRange = 7f;
@@ -23,7 +23,7 @@ namespace FallenKingdom
         private Vector3 home;
         private float verticalSpeed;
         private bool returning;
-        // BEGINNER NOTE: Cache components and remember the spawn location as the enemy's home.
+        //  NOTE: Cache components and remember the spawn location as the enemy's home.
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -31,7 +31,7 @@ namespace FallenKingdom
             melee = GetComponent<MeleeAttack>();
             home = transform.position;
         }
-        // BEGINNER NOTE: Decide each frame whether to pursue, attack, return home or remain idle.
+        //  NOTE: Decide each frame whether to pursue, attack, return home or remain idle.
         private void Update()
         {
             if (health.IsDead)
@@ -44,15 +44,15 @@ namespace FallenKingdom
             Vector3 toTarget = target != null ? target.transform.position - transform.position : Vector3.zero;
             Vector3 flatTarget = Flat(toTarget);
             bool valid = target != null && !target.IsDead;
-            // BEGINNER NOTE: Detection requires a living target within horizontal range and vertical tolerance.
+            //  NOTE: Detection requires a living target within horizontal range and vertical tolerance.
             bool near = valid && flatTarget.magnitude <= detectionRange && Mathf.Abs(toTarget.y) <= maxVerticalDifference;
-            // BEGINNER NOTE: While melee is busy, report its current phase rather than starting another attack.
+            //  NOTE: While melee is busy, report its current phase rather than starting another attack.
             if (melee.IsBusy)
                 CurrentState = melee.CurrentPhase == MeleeAttack.Phase.Windup ? State.Windup : State.Recovery;
             else
             {
-                // BEGINNER NOTE: | toHome|Return toward the original spawn point when the target is invalid or the leash limit is
-                // BEGINNER NOTE: exceeded.
+                //  NOTE: | toHome|Return toward the original spawn point when the target is invalid or the leash limit is
+                //  NOTE: exceeded.
                 if (!valid || toHome.magnitude > leashRange || (valid && Flat(target.transform.position - home).magnitude > leashRange))
                     returning = true;
                 if (returning)
@@ -78,18 +78,18 @@ namespace FallenKingdom
             CollisionFlags flags = controller.Move(movement + Vector3.up * verticalSpeed * Time.deltaTime);
             if ((flags & CollisionFlags.Below) != 0 && verticalSpeed < 0f) verticalSpeed = -2f;
         }
-        // BEGINNER NOTE: Calculate a movement step in the requested direction using speed and frame time.
+        //  NOTE: Calculate a movement step in the requested direction using speed and frame time.
         private Vector3 StepToward(Vector3 direction)
         {
             Face(direction);
             return Vector3.ClampMagnitude(direction, speed * Time.deltaTime);
         }
-        // BEGINNER NOTE: Turn toward the horizontal movement or attack direction.
+        //  NOTE: Turn toward the horizontal movement or attack direction.
         private void Face(Vector3 direction)
         {
             if (direction.sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(direction);
         }
-        // BEGINNER NOTE: Remove the vertical component for ground-based navigation.
+        //  NOTE: Remove the vertical component for ground-based navigation.
         private static Vector3 Flat(Vector3 value) => Vector3.ProjectOnPlane(value, Vector3.up);
     }
 }

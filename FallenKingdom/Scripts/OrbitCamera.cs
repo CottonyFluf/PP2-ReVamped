@@ -1,4 +1,4 @@
-// BEGINNER NOTE: Third-person camera controls and collision avoidance.
+//  NOTE: Third-person camera controls and collision avoidance.
 using UnityEngine;
 
 namespace FallenKingdom
@@ -15,13 +15,13 @@ namespace FallenKingdom
         [Min(0.01f)] public float collisionRadius = 0.2f;
         public float Yaw { get; private set; }
         public bool GameplayInput => Cursor.lockState == CursorLockMode.Locked;
-        // BEGINNER NOTE: Unity calls Start before the first Update; initialize the camera here.
+        //  NOTE: Unity calls Start before the first Update; initialize the camera here.
         private void Start()
         {
             Yaw = target != null ? target.eulerAngles.y : transform.eulerAngles.y;
             SetCursor(true);
         }
-        // BEGINNER NOTE: Read mouse input and manage cursor locking and camera rotation.
+        //  NOTE: Read mouse input and manage cursor locking and camera rotation.
         private void Update()
         {
             if (PrototypeInput.EscapeDown) SetCursor(false);
@@ -34,7 +34,7 @@ namespace FallenKingdom
             Yaw = Mathf.Repeat(Yaw + look.x, 360f);
             pitch = Mathf.Clamp(pitch - look.y, -25f, 65f);
         }
-        // BEGINNER NOTE: LateUpdate runs after normal Update calls, so the camera can follow the player's new position.
+        //  NOTE: LateUpdate runs after normal Update calls, so the camera can follow the player's new position.
         private void LateUpdate()
         {
             if (target == null) return;
@@ -47,13 +47,13 @@ namespace FallenKingdom
                 actualDistance = Mathf.Max(0.05f, hit.distance - 0.05f);
             transform.SetPositionAndRotation(pivot + backwards * actualDistance, rotation);
         }
-        // BEGINNER NOTE: Switch the mouse between gameplay capture and free cursor movement.
+        //  NOTE: Switch the mouse between gameplay capture and free cursor movement.
         private static void SetCursor(bool locked)
         {
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !locked;
         }
-        // BEGINNER NOTE: Release the cursor if this camera script is disabled.
+        //  NOTE: Release the cursor if this camera script is disabled.
         private void OnDisable() => SetCursor(false);
     }
 }
